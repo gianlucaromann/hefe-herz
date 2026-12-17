@@ -8,7 +8,7 @@ import type { CartLine, Order, OrderStatus, PaymentMethod, Product, Store } from
 
 export const PRODUCTS = productsData as Product[];
 export const STORES = storesData as Store[];
-export const STAMPS_FOR_REWARD = 12;
+export const STAMPS_FOR_REWARD = 10;
 export const GIFT_STAMPS = 2;
 
 const NEW_CARD = { count: GIFT_STAMPS, rewards: 0, gift: true };
@@ -74,7 +74,7 @@ function lineTotal(cart: CartLine[]) {
   return cart.reduce((sum, l) => sum + (productById(l.productId)?.price ?? 0) * l.qty, 0);
 }
 
-/** Preis des günstigsten Pendler Zmorge im Warenkorb (Sammelkarte: 13. gratis), sonst 0. */
+/** Preis des günstigsten Pendler Zmorge im Warenkorb (Sammelkarte: 11. gratis), sonst 0. */
 export function cheapestItemPrice(cart: CartLine[]): number {
   const prices = cart.map((l) => productById(l.productId)).filter((p) => p?.stamp).map((p) => p!.price);
   return prices.length ? Math.min(...prices) : 0;

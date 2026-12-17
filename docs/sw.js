@@ -1,7 +1,7 @@
 /* Service Worker für Hefe & Herz: macht die Web-App offline-fähig.
    Die Liste PRECACHE und VERSION werden beim Build (scripts/sw.mjs) eingesetzt. */
-const VERSION = 'd9afc2693a';
-const PRECACHE = ["./apple-touch-icon-2.png","./assets/Backstube-BYSmexus.js","./assets/Checkout-IMM07qOL.js","./assets/Confirmation-CduMINBn.js","./assets/NotFound-mfx9H_I4.js","./assets/Privacy-DD_XNMKC.js","./assets/StampCardPage-CqZSejD1.js","./assets/Stores-JqlsZZEW.js","./assets/fraunces-latin-ext-wght-normal-Ca2vKHc0.woff2","./assets/fraunces-latin-wght-normal-ukD16Tqj.woff2","./assets/index-Be7ag6VZ.js","./assets/index-CpQRwZsj.css","./assets/inter-latin-ext-wght-normal-DO1Apj_S.woff2","./assets/inter-latin-wght-normal-Dx4kXJAl.woff2","./icon-192.png","./icon-512.png","./manifest.webmanifest","./tab-icon-2-32.png","./tab-icon-2.svg"];
+const VERSION = '052c6c8942';
+const PRECACHE = ["./apple-touch-icon-2.png","./assets/Backstube-B2NRgpwk.js","./assets/Checkout-BauIIM7w.js","./assets/Confirmation-CvZ21ibc.js","./assets/NotFound-BBwRDA0t.js","./assets/Privacy-6ffuk_k-.js","./assets/StampCardPage-iY9cI7ds.js","./assets/Stores-D0TGMp5A.js","./assets/fraunces-latin-ext-wght-normal-Ca2vKHc0.woff2","./assets/fraunces-latin-wght-normal-ukD16Tqj.woff2","./assets/index-BPBXsmjD.js","./assets/index-CGMar71c.css","./assets/inter-latin-ext-wght-normal-DO1Apj_S.woff2","./assets/inter-latin-wght-normal-Dx4kXJAl.woff2","./icon-192.png","./icon-512.png","./manifest.webmanifest","./tab-icon-2-32.png","./tab-icon-2.svg"];
 const CACHE = `hefe-herz-${VERSION}`;
 
 self.addEventListener('install', (event) => {

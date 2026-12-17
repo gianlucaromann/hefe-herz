@@ -11,10 +11,10 @@ export function StampCard({ compact = false }: { compact?: boolean }) {
         <h2 id="sammelkarte-titel" className="text-xl font-semibold">
           Sammelkarte
         </h2>
-        <span className="rounded-full bg-mehl px-2 py-0.5 text-xs font-bold">13. Zmorge gratis</span>
+        <span className="rounded-full bg-mehl px-2 py-0.5 text-xs font-bold">11. Zmorge gratis</span>
       </div>
       <div className="p-4 sm:p-5">
-        <ol className={`grid grid-cols-6 gap-1.5 sm:gap-2 ${compact ? 'max-w-sm' : 'max-w-lg'}`} aria-label={`${stamps.count} von ${STAMPS_FOR_REWARD} Stempeln`}>
+        <ol className={`grid grid-cols-5 gap-1.5 sm:gap-2 ${compact ? 'max-w-sm' : 'max-w-lg'}`} aria-label={`${stamps.count} von ${STAMPS_FOR_REWARD} Stempeln`}>
           {Array.from({ length: STAMPS_FOR_REWARD }, (_, i) => {
             const filled = i < stamps.count;
             const gift = filled && stamps.gift && i < GIFT_STAMPS;
