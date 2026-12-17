@@ -21,10 +21,10 @@ Für Direktaufrufe von Unterseiten (z. B. `/backstube`) muss ein Hosting die SPA
 |---|---|
 | `/` | Start: Hero, «Dasselbe wie letztes Mal», offene Bestellungen, Filialwahl, Empfehlungen nach Tageszeit, Sammelkarte |
 | `/sortiment` | Sortiment nach Kategorien, Suche, Filter vegan/vegetarisch, Allergene |
-| `/kasse` | Warenkorb, Abholzeit (nächster freier Slot vorausgewählt), Vorname/Handy, simulierte Zahlung, Gratis-Produkt einlösen |
+| `/kasse` | Warenkorb, Abholtag (heute/morgen/übermorgen) und -zeit, Vorauszahlung Twint/Apple Pay/Karte (simuliert), Mindestbestellwert CHF 4.90, Gratis-Zmorge einlösen |
 | `/bestellung/:id` | Bestätigung mit Bestellnummer, Abholcode + QR, Kalender-Export (.ics), simulierter Status |
-| `/sammelkarte` | 10 Stempel = 1 Gratis-Produkt (1 Stempel pro Bestellung) |
-| `/filialen` | 3 Filialen mit Öffnungszeiten (gemerkt im Browser) |
+| `/sammelkarte` | Sammelkarte für alle: 2 Stempel geschenkt, 1 Stempel pro Pendler Zmorge, bei 12 ist das 13. gratis; Bring a Friend |
+| `/filialen` | Bahnhof Winterthur, Zürich HB, Altstadt Winterthur (Öffnungszeiten, Ausstattung) |
 | `/backstube` | Team-Ansicht ohne Login: Bestellungen nach Abholzeit, Status per Klick, Demo zurücksetzen |
 | `/datenschutz` | Datenschutz-Hinweis |
 
@@ -37,6 +37,7 @@ Stammkundschaft: «Dasselbe wie letztes Mal» → «Bestellen».
 src/
   data/            products.json, stores.json (Sortiment, Filialen, Öffnungszeiten)
   lib/
+    configure.ts   Zusammenstellbare Produkte (Pendler Zmorge): Schlüssel, Preis, Validierung + Test
     slots.ts       Slot-Logik (10-Min-Raster, Vorlauf, Kapazität, Ladenschluss) + slots.test.ts
     orders.ts      simulierte Auslastung, Status-Simulation
     ics.ts         Kalenderdatei
@@ -63,7 +64,8 @@ src/
   Braun auf Creme 12.5:1 · Weiss auf Herz-Rot 5.3:1 · Herz-Rot auf Creme 4.9:1 · Braun auf Gelb 7.2:1 ·
   Sekundärtext `#6B5544` auf Creme 6.4:1. Getreide-Gelb wird nie als Textfarbe verwendet.
 - **Typografie:** Fraunces (Display-Serif) + Inter, lokal via Fontsource, System-Fallbacks. Fliesstext max. 65ch.
-- **Marke:** eigenes SVG-Wortlogo, das «&» sitzt in einem Herz; Bildzeichen ist ein geknoteter Teigstrang in Herzform.
+- **Marke:** Logo des Teams (Ähre mit Herz, Wortmarke «Hefe & Herz» mit rotem «&», Unterzeile «Bäckerei · aus der Region»),
+  als SVG nachgebaut in `src/components/Logo.tsx` (`Logo` quer, `LogoStacked`, `BrandMark`). App-Icons in `public/`.
   Produktbilder sind eigene, einfache SVG-Illustrationen.
 - **Slots:** 10-Min-Raster ab Öffnung (aufgerundet), letztes Fenster endet spätestens bei Ladenschluss,
   frühestens 10 Min nach jetzt, Kapazität 8. Ist heute nichts mehr frei, wird der nächste Öffnungstag angeboten.
@@ -89,4 +91,5 @@ npm run build:pages   # baut nach docs/ (Hash-Routing, relative Pfade)
 
 Einstellungen: *Settings → Pages → Build and deployment → Source: Deploy from a branch*,
 Branch `claude/youthful-allen-ti3awi`, Ordner `/docs`. Nach Änderungen `build:pages` erneut ausführen und committen.
+Web-App: `public/manifest.webmanifest`, App-Icons, Service Worker `public/sw.js` (Dateiliste wird von `scripts/sw.mjs` beim Build eingesetzt). Die App funktioniert nach dem ersten Besuch offline; auf der Startseite erscheint ein Installationshinweis.
 Eigene Domain: `www.hefe-herz.ch` (hefe-herz.ch leitet weiter) (Datei `public/CNAME`, wird bei jedem Build nach `docs/` kopiert).

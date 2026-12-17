@@ -36,7 +36,7 @@ export function StorePicker({ onPicked }: { onPicked?: (id: string) => void }) {
   return (
     <fieldset>
       <legend className="sr-only">Filiale wählen</legend>
-      <div className="grid gap-3 sm:grid-cols-3">
+      <div className="grid gap-3 md:grid-cols-3 lg:gap-4">
         {STORES.map((s) => {
           const selected = s.id === storeId;
           return (
@@ -59,7 +59,7 @@ export function StorePicker({ onPicked }: { onPicked?: (id: string) => void }) {
               />
               <span className="flex items-center justify-between gap-2">
                 <span className="font-display text-lg font-semibold">{s.name}</span>
-                <span className="rounded-full bg-getreide-light px-2 py-0.5 text-xs font-semibold">{s.type === 'bahnhof' ? 'Bahnhof' : 'Quartier'}</span>
+                <span className="rounded-full bg-getreide-light px-2 py-0.5 text-xs font-semibold">{s.type === 'bahnhof' ? 'Bahnhof' : 'Stadt & Backstube'}</span>
               </span>
               <span className="text-sm text-kruste-muted">
                 {s.address}, {s.city}

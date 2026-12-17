@@ -2,13 +2,13 @@ import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import { chf } from '../lib/format';
 import { productById, useApp } from '../state/AppState';
-import { Logo } from './Logo';
+import { Logo, LogoStacked } from './Logo';
 import { PinIcon } from './ui';
 
 function DemoBanner() {
   return (
-    <div className="bg-kruste px-4 py-1.5 text-center text-xs font-medium text-teig sm:text-sm">
-      Fiktives Schulprojekt, keine echten Bestellungen
+    <div className="bg-kruste px-4 py-1.5 text-center text-xs font-medium text-teig">
+      Demo-Shop: Bestellungen und Zahlungen werden nur simuliert
     </div>
   );
 }
@@ -30,7 +30,7 @@ function Header() {
     <header className="sticky top-0 z-30 border-b border-linie bg-teig/95 backdrop-blur">
       <div className="container-page flex items-center gap-2 py-2">
         <Link to="/" className="mr-auto shrink-0 rounded-lg" aria-label="Hefe & Herz, zur Startseite">
-          <Logo className="h-8 sm:h-9" />
+          <Logo className="h-9 sm:h-10" />
         </Link>
         <nav aria-label="Hauptnavigation" className="hidden items-center gap-1 md:flex">
           <NavLink to="/sortiment" className={navClass}>Sortiment</NavLink>
@@ -53,9 +53,9 @@ function Header() {
           )}
         </Link>
       </div>
-      <nav aria-label="Navigation mobil" className="container-page flex gap-0.5 overflow-x-auto pb-2 text-[13px] md:hidden">
+      <nav aria-label="Navigation mobil" className="no-scrollbar container-page flex gap-0.5 overflow-x-auto pb-2 text-[13px] md:hidden">
         <NavLink to="/sortiment" className={navClass}>Sortiment</NavLink>
-        <NavLink to="/sammelkarte" className={navClass}>Sammelkarte</NavLink>
+        <NavLink to="/sammelkarte" className={(a) => `${navClass(a)} whitespace-nowrap`}>Sammelkarte</NavLink>
         <NavLink to="/filialen" className={(a) => `${navClass(a)} gap-1 whitespace-nowrap`}>
           <PinIcon /> {store ? store.name : 'Filiale wählen'}
         </NavLink>
@@ -105,9 +105,15 @@ function CartAnnouncer() {
 
 function Footer() {
   return (
-    <footer className="mt-16 border-t border-linie pb-28 pt-8 text-sm text-kruste-muted">
-      <div className="container-page flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <p>Hefe &amp; Herz ist eine erfundene Bäckerei. Demo für ein Hochschulmodul.</p>
+    <footer className="mt-20 border-t border-linie bg-mehl/60 pb-28 pt-8 text-sm text-kruste-muted">
+      <div className="container-page flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
+          <LogoStacked className="h-24 w-auto shrink-0 self-start" />
+          <p>
+            <strong className="block font-display text-base text-kruste">Nach deinem Geschmack, mit Herz gebacken.</strong>
+            Hefe &amp; Herz · Winterthur und Zürich HB · fiktive Bäckerei, Demo-Shop
+          </p>
+        </div>
         <nav aria-label="Fusszeile" className="flex flex-wrap gap-x-4">
           <Link className="inline-flex min-h-[44px] items-center underline" to="/datenschutz">Datenschutz</Link>
           <Link className="inline-flex min-h-[44px] items-center underline" to="/filialen">Filialen &amp; Öffnungszeiten</Link>

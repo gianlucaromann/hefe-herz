@@ -1,5 +1,5 @@
 import { lazy, Suspense } from 'react';
-import { Route, Routes } from 'react-router-dom';
+import { Navigate, Route, Routes } from 'react-router-dom';
 import { Layout } from './components/Layout';
 import { Spinner } from './components/ui';
 import { Home } from './pages/Home';
@@ -23,6 +23,8 @@ export function App() {
           <Route path="/kasse" element={<Checkout />} />
           <Route path="/bestellung/:id" element={<Confirmation />} />
           <Route path="/sammelkarte" element={<StampCardPage />} />
+          <Route path="/studi-card" element={<Navigate to="/sammelkarte" replace />} />
+          <Route path="/kreation" element={<Navigate to="/sortiment" replace />} />
           <Route path="/filialen" element={<Stores />} />
           <Route path="/backstube" element={<Backstube />} />
           <Route path="/datenschutz" element={<Privacy />} />
